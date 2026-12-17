@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sewing Room PA — Your sewing room deserves a Personal Assistant</title>
+<!-- Social share preview (Facebook etc). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sewing Room PA">
+<meta property="og:url" content="https://sewingroompa.com">
+<meta property="og:title" content="Sewing Room PA — Your sewing room deserves a Personal Assistant">
+<meta property="og:description" content="Your patterns, fabrics, notions and measurements, beautifully organised.">
+<meta property="og:image" content="https://res.cloudinary.com/sewing-room-pa/image/upload/c_fit,w_640,h_300/c_pad,w_1200,h_628,b_rgb:FBF7F0/f_jpg,q_auto/v1790297684/SewingRoomPA_transparent_wuczmn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Your patterns, fabrics, notions and measurements, beautifully organised.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body, #app, #root {
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  :root{
+    --cream:#FBF7F0;
+    --cream-2:#F5EFE3;
+    --ink:#2B2440;
+    --ink-soft:#5B4E70;
+    --purple-deep:#3A1E5A;
+    --purple-mid:#7A4A9B;
+    --lavender:#F3EAFF;
+    --lavender-2:#EADCFB;
+    --gold:#C79A46;
+    --gold-soft:#E7D3A6;
+    --max:1120px;
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.serif{
+    font-family:'Fraunces', serif;
+    color:var(--purple-deep);
+    font-weight:600;
+    line-height:1.15;
+  }
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  a{color:inherit; text-decoration:none;}
+
+  img,svg{display:block; max-width:100%;}
+
+  .eyebrow{
+    font-family:'Work Sans', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--gold);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .eyebrow .tick{width:14px; height:1.5px; background:var(--gold); display:inline-block;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 28px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15.5px;
+    cursor:pointer;
+    border:1.5px solid transparent;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--purple-deep); color:var(--cream); box-shadow:0 6px 20px rgba(58,30,90,0.25);}
+  .btn-primary:hover{box-shadow:0 10px 26px rgba(58,30,90,0.32);}
+  .btn-ghost{background:transparent; border-color:var(--purple-deep); color:var(--purple-deep);}
+  .hero-cta-row{display:flex; flex-direction:column; align-items:flex-start; gap:12px;}
+  .btn-gold{background:var(--gold); color:#fff; box-shadow:0 6px 20px rgba(199,154,70,0.32);}
+  .btn-gold:hover{box-shadow:0 10px 26px rgba(199,154,70,0.4);}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,247,240,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--lavender-2);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:8px 28px;
+    max-width:var(--max); margin:0 auto;
+  }
+  .logo-img{height:148px; width:auto; display:block;}
+  .nav-links{display:flex; gap:32px; font-size:15px; font-weight:500; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--purple-deep);}
+  .nav-cta{display:flex; align-items:center; gap:18px;}
+  .menu-check{display:none;}
+  .menu-toggle{display:none; cursor:pointer; padding:6px;}
+  .menu-toggle span{display:block; width:22px; height:2px; background:var(--purple-deep); margin:5px 0; border-radius:2px;}
+
+  /* Seam divider - signature element */
+  .seam{
+    width:100%; height:28px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .seam svg{width:100%; height:28px;}
+
+  /* Hero */
+  .hero{padding:76px 0 40px;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  .hero h1{font-size:clamp(34px,5vw,54px); margin:18px 0 22px;}
+  .hero p.lead{font-size:18.5px; color:var(--ink-soft); max-width:480px; margin-bottom:32px;}
+  .hero-cta-note{font-size:13.5px; color:var(--ink-soft); margin-top:12px; font-style:italic;}
+  .hero-art{position:relative; display:flex; align-items:center; justify-content:center;}
+  .hero-video{
+    width:100%; max-width:440px; aspect-ratio:440/520; margin:0 auto;
+    border-radius:28px; overflow:hidden;
+    box-shadow:0 24px 48px rgba(58,30,90,0.18);
+  }
+  .hero-scroll-track{
+    display:flex; flex-direction:column;
+    animation: heroScrollUp 34s linear infinite;
+  }
+  .hero-scroll-track img{width:100%; height:auto; display:block;}
+  @keyframes heroScrollUp{
+    from{transform:translateY(0);}
+    to{transform:translateY(-50%);}
+  }
+  .hero-h2{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:19px; line-height:1.5; color:var(--ink-soft);
+    max-width:480px; margin:0 0 20px;
+  }
+  .hero-map{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:16px; line-height:1.5; color:var(--purple-mid);
+    max-width:440px; margin:0 0 30px;
+  }
+
+  /* Section shells */
+  section{padding:88px 0;}
+  .band-lavender{background:var(--lavender);}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,38px);}
+  .section-head .eyebrow{margin-bottom:14px;}
+
+  /* Feature cards */
+  .feature-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:22px;}
+  .feature-card{
+    background:var(--cream);
+    border:1px solid var(--lavender-2);
+    border-radius:var(--radius);
+    padding:30px 24px;
+    position:relative;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .feature-card:hover{transform:translateY(-4px); box-shadow:0 16px 32px rgba(58,30,90,0.10);}
+  .feature-card .icon{width:44px; height:44px; margin-bottom:18px;}
+  .feature-card .tile-img{width:80px; height:auto; border-radius:8px; margin-bottom:18px; box-shadow:0 6px 14px rgba(58,30,90,0.18);}
+  .feature-card .tile-icon{width:96px; height:auto; margin-bottom:18px;}
+  .feature-card .tile-icon-wide{width:128px; height:auto; margin-bottom:18px;}
+  .feature-card h3{font-size:19px; margin-bottom:10px;}
+  .feature-card p{font-size:14.5px; color:var(--ink-soft);}
+  .feature-card p + p{margin-top:10px;}
+  .feature-card.text-card{
+    background:none; border:none; box-shadow:none;
+    display:flex; flex-direction:column; justify-content:center;
+    text-align:center; padding:30px 24px;
+  }
+  .feature-card.text-card:hover{transform:none; box-shadow:none;}
+  .feature-card.text-card{grid-column:1 / -1; max-width:640px; margin:12px auto 0; padding-top:10px;}
+  .feature-card.text-card h3{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    color:var(--purple-deep); font-size:20px; line-height:1.3; margin-bottom:16px;
+  }
+  .feature-card.text-card .connect-lines{font-size:14px; color:var(--ink-soft); line-height:1.85;}
+  .feature-card.text-card .connect-close{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    color:var(--purple-mid); font-size:15.5px; line-height:1.5; margin-top:14px;
+  }
+  .badge-soon{
+    position:absolute; top:20px; right:20px;
+    background:var(--gold-soft); color:#6b4f14;
+    font-size:10.5px; font-weight:700; letter-spacing:0.05em;
+    text-transform:uppercase; padding:4px 9px; border-radius:999px;
+  }
+
+  /* Problem section — thought bubbles */
+  .thought-grid{display:grid; grid-template-columns:repeat(2, minmax(195px,260px)); gap:16px; justify-content:center;}
+  @media (max-width:560px){
+    .thought-grid{grid-template-columns:minmax(195px,320px); justify-content:center;}
+  }
+  .overwhelm-illustration{
+    position:relative; z-index:2;
+    display:flex; justify-content:center;
+    margin-bottom:-36px;
+    pointer-events:none;
+  }
+  .overwhelm-illustration img{
+    width:100%; max-width:300px; height:auto; display:block;
+  }
+  .thought-card{
+    background:var(--cream);
+    border-radius:18px;
+    padding:20px;
+    position:relative;
+  }
+  .thought-card p{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:14.5px; line-height:1.4; color:var(--purple-deep);
+  }
+
+  /* How it works */
+  .video-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .video-card{
+    background:var(--lavender);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .video-thumb{
+    aspect-ratio:16/10;
+    background:linear-gradient(135deg, var(--purple-mid), var(--purple-deep));
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .video-thumb video{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; display:block; background:var(--lavender);
+  }
+  .play-btn{
+    width:56px; height:56px; border-radius:50%;
+    background:rgba(251,247,240,0.92);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .play-btn svg{width:20px; height:20px; fill:var(--purple-deep); margin-left:3px;}
+  .video-soon{
+    position:absolute; bottom:14px; left:14px;
+    font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--cream); background:rgba(43,36,64,0.55); padding:4px 10px; border-radius:999px;
+  }
+  .video-body{padding:20px 22px 24px;}
+  .video-body h3{font-size:16.5px; margin-bottom:8px;}
+  .video-body p{font-size:13.8px; color:var(--ink-soft);}
+
+  /* About */
+  .about-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:56px; align-items:start;}
+  .about-photo{
+    width:100%; max-width:180px; height:auto; display:block;
+    border-radius:16px;
+    box-shadow:0 20px 40px rgba(58,30,90,0.18);
+  }
+  .about-copy p{margin-bottom:18px; color:var(--ink-soft); font-size:16px;}
+  .pull-quote{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    color:var(--purple-deep); font-size:22px; line-height:1.45;
+    border-left:3px solid var(--gold); padding-left:20px; margin:26px 0;
+  }
+  .about-sig{font-size:14px; color:var(--ink-soft); margin-top:6px;}
+  .about-sig strong{color:var(--purple-deep); font-family:'Fraunces', serif; font-style:italic; font-size:16px;}
+
+  .story-toggle{margin-top:28px; background:none; border:none; padding:0;}
+  .story-toggle summary{
+    cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:10px;
+    font-family:'Work Sans', sans-serif; font-weight:600; font-size:14.5px; color:var(--purple-mid);
+    padding:0; border-bottom:1px solid var(--purple-mid); padding-bottom:3px; width:fit-content;
+  }
+  .story-toggle summary::-webkit-details-marker{display:none;}
+  .story-toggle summary .plus{
+    width:18px; height:18px; flex-shrink:0; border-radius:50%; border:1.2px solid var(--purple-mid);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .story-toggle summary .plus::before, .story-toggle summary .plus::after{content:""; position:absolute; background:var(--purple-mid);}
+  .story-toggle summary .plus::before{width:7px; height:1.2px;}
+  .story-toggle summary .plus::after{width:1.2px; height:7px; transition:transform 0.2s ease;}
+  .story-toggle[open] summary .plus::after{transform:scaleY(0);}
+  .story-full{margin-top:22px; padding-top:22px; border-top:1px dashed var(--lavender-2);}
+  .story-full::after{content:""; display:table; clear:both;}
+  .story-full p{font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;}
+  .story-full p:last-of-type{margin-bottom:4px;}
+  .story-photo{float:left; margin:4px 24px 16px 0; max-width:220px;}
+  .story-photo img{width:100%; border-radius:14px; box-shadow:0 14px 30px rgba(58,30,90,0.18);}
+  .story-photo figcaption{font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:8px; text-align:center;}
+  .story-mascot{display:block; clear:both; margin:0 auto; max-width:160px;}
+  .story-mascot img{width:100%; height:auto; display:block;}
+
+  /* Pricing */
+  .pricing-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:44px;}
+  .price-card{
+    background:var(--cream); border:1.5px solid var(--lavender-2);
+    border-radius:var(--radius); padding:34px 30px;
+  }
+  .price-card.highlight{
+    border-color:var(--purple-deep);
+    background:linear-gradient(180deg, var(--lavender) 0%, var(--cream) 60%);
+    position:relative;
+  }
+  .price-tag{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold); margin-bottom:6px;}
+  .price-card h3{font-size:22px; margin-bottom:4px;}
+  .price-amount{font-family:'Fraunces', serif; font-size:38px; color:var(--purple-deep); margin:10px 0 4px;}
+  .price-amount span{font-size:15px; font-family:'Work Sans'; color:var(--ink-soft); font-weight:500;}
+  .price-list{list-style:none; margin-top:20px;}
+  .price-list li{
+    font-size:14.5px; color:var(--ink-soft); padding:8px 0 8px 24px; position:relative;
+    border-bottom:1px solid var(--lavender-2);
+  }
+  .price-list li:last-child{border-bottom:none;}
+  .price-list li::before{
+    content:""; position:absolute; left:0; top:15px; width:10px; height:5px;
+    border-left:1.5px solid var(--gold); border-bottom:1.5px solid var(--gold);
+    transform:rotate(-45deg);
+  }
+
+  .bundle-table{
+    width:100%; max-width:520px; margin:0 auto; border-collapse:collapse; background:var(--cream);
+    border-radius:12px; overflow:hidden; border:1px solid var(--lavender-2);
+  }
+  .bundle-table th{
+    background:var(--lavender); color:var(--purple-deep); font-weight:600; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.04em; padding:8px 14px; text-align:left;
+  }
+  .bundle-table td{padding:7px 14px; font-size:13px; color:var(--ink-soft); border-top:1px solid var(--lavender-2);}
+  .bundle-table td:first-child, .bundle-table td:nth-child(2){color:var(--ink); font-weight:500;}
+  .bundle-table td:last-child{font-style:italic; color:var(--purple-mid);}
+
+  .honesty-note{
+    margin-top:20px; max-width:520px; margin-left:auto; margin-right:auto;
+    background:var(--lavender); border-left:2px solid var(--purple-mid);
+    border-radius:0 10px 10px 0; padding:12px 18px; font-style:italic; font-size:12.5px; color:var(--ink-soft);
+  }
+
+  /* FAQ */
+  .faq-list{max-width:760px; margin:0 auto;}
+  details{
+    background:var(--lavender); border:1px solid var(--lavender-2); border-radius:14px;
+    margin-bottom:12px; padding:6px 22px; transition:border-color 0.15s ease;
+  }
+  details[open]{border-color:var(--purple-mid);}
+  summary{
+    cursor:pointer; list-style:none; padding:16px 0; font-weight:600; font-size:16px;
+    color:var(--purple-deep); display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary .plus{
+    width:22px; height:22px; flex-shrink:0; border-radius:50%; border:1.5px solid var(--purple-mid);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  summary .plus::before, summary .plus::after{
+    content:""; position:absolute; background:var(--purple-mid);
+  }
+  summary .plus::before{width:9px; height:1.5px;}
+  summary .plus::after{width:1.5px; height:9px; transition:transform 0.2s ease;}
+  details[open] summary .plus::after{transform:scaleY(0);}
+  details p{font-size:14.8px; color:var(--ink-soft); padding-bottom:18px;}
+
+  /* Footer */
+  footer{background:var(--purple-deep); color:var(--cream); padding:56px 0 30px;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px; margin-bottom:36px;}
+  .footer-logo{font-family:'Fraunces', serif; font-style:italic; font-size:24px;}
+  .footer-tag{font-size:13.5px; color:#C9B7DE; max-width:340px; margin-top:10px; line-height:1.6;}
+  .footer-links{display:flex; gap:18px;}
+  .footer-links a{
+    width:38px; height:38px; border:1px solid rgba(251,247,240,0.3); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:13px;
+  }
+  .footer-bottom{
+    border-top:1px solid rgba(251,247,240,0.15); padding-top:22px;
+    display:flex; justify-content:space-between; font-size:12.5px; color:#C9B7DE; flex-wrap:wrap; gap:10px;
+  }
+  .footer-legal{display:flex; gap:16px; flex-wrap:wrap;}
+  .footer-legal a{color:#C9B7DE; text-decoration:underline;}
+  .footer-legal a:hover{color:var(--cream);}
+
+  .edit-banner{ display:none; }
+
+  .edit-banner{
+    position:sticky; top:0; z-index:60;
+    background:var(--purple-deep); color:var(--cream);
+    font-family:'Work Sans', sans-serif; font-size:13.5px;
+    display:flex; align-items:center; justify-content:center; gap:16px;
+    padding:9px 16px; text-align:center; flex-wrap:wrap;
+  }
+  .edit-banner strong{color:var(--gold-soft);}
+  .edit-banner button{
+    background:rgba(251,247,240,0.15); color:var(--cream); border:1px solid rgba(251,247,240,0.4);
+    border-radius:999px; padding:5px 14px; font-size:12.5px; cursor:pointer; font-weight:600;
+  }
+  .edit-banner button:hover{ background:rgba(251,247,240,0.28); }
+  .edit-save-note{ font-size:11.5px; color:var(--gold-soft); opacity:0; transition:opacity 0.3s ease; }
+  .edit-save-note.show{ opacity:1; }
+
+  @media (max-width:700px){ .edit-banner{ font-size:12px; padding:8px 12px; } }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+  }
+
+
+  .reveal{opacity:1; transform:none; transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr; text-align:center;}
+    .hero p.lead{margin-left:auto; margin-right:auto;}
+    .hero-art{order:-1; max-width:280px; margin:0 auto;}
+    .video-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr; text-align:center;}
+    .about-photo{max-width:160px; margin:0 auto;}
+    .pull-quote{text-align:left;}
+    .pricing-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    .menu-check:checked ~ .nav-links{
+      display:flex; position:absolute; top:100%; left:0; right:0;
+      background:var(--cream); flex-direction:column; padding:20px 28px; gap:16px;
+      border-bottom:1px solid var(--lavender-2); z-index:40;
+    }
+  }
+  @media (max-width:560px){
+    .logo-img{height:88px;}
+    .nav .btn-primary{padding:10px 18px; font-size:13.5px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <img class="logo-img" src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_800/v1790297684/SewingRoomPA_transparent_wuczmn.webp" alt="Sewing Room PA">
+    <input type="checkbox" id="menu-check" class="menu-check">
+    <nav class="nav-links">
+      <a href="#solution">What it does</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://app.sewingroompa.com" class="btn btn-primary" target="_blank" rel="noopener">Try free</a>
+      <label for="menu-check" class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </label>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Meet the Personal Assistant your sewing room deserves.</h1>
+      <p class="hero-h2">Your patterns, fabrics, notions and measurements, beautifully organised and always close at hand.</p>
+      <div class="hero-cta-row">
+        <a href="https://app.sewingroompa.com" class="btn btn-primary" target="_blank" rel="noopener">Try free</a>
+        <!-- Beta Signup hidden — applications closed for this round. Restore by removing this comment wrapper. Note: also re-enable "Accepting responses" on the Google Form before restoring, or reopen won't actually accept submissions.
+        <a href="https://forms.gle/61PpQ3jyu2tPUciH6" class="btn btn-gold" target="_blank" rel="noopener">Beta Signup</a>
+        -->
+        <!-- PDF tester signup hidden — round closed 22 Nov 2026. Restore by removing this comment wrapper, and turn "Accepting responses" back on for the Google Form first.
+        <a href="https://forms.gle/NxcJDgytaVBMo9dJ7" class="btn btn-gold" target="_blank" rel="noopener">PDF Beta testing apply here</a>
+        -->
+      </div>
+      <p class="hero-cta-note">No credit card. No pressure. Just get sorted.</p>
+    </div>
+    <div class="hero-art">
+      <div class="hero-video">
+        <div class="hero-scroll-track">
+          <img src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_900/v1786327786/pattern-grid-demo_hgjhrf.jpg" alt="Sewing Room PA pattern grid">
+          <img src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_900/v1786327786/pattern-grid-demo_hgjhrf.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seam"><svg preserveAspectRatio="none" viewBox="0 0 1200 28"><line x1="0" y1="14" x2="1200" y2="14" stroke="var(--purple-mid)" stroke-width="1.5" stroke-dasharray="9 8" opacity="0.45"/></svg></div>
+
+<!-- PROBLEM -->
+<section id="problem" class="band-lavender">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">You're not alone</span>
+      <h2>Sound familiar?</h2>
+      <p style="font-size:17px; color:var(--ink-soft); margin-top:14px;">We've all been here. Too much choice, not enough clarity.</p>
+    </div>
+    <div class="overwhelm-illustration reveal">
+      <img src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_600/v1786333463/overwhelm-character_u53axh.webp" alt="An illustrated, slightly overwhelmed sewist peering over a stack of thoughts">
+    </div>
+    <div class="thought-grid">
+      <div class="thought-card reveal">
+        <p>I bought extra fabric... just to make sure I had enough.</p>
+      </div>
+      <div class="thought-card reveal">
+        <p>I'm sure I've got that pattern at home...</p>
+      </div>
+      <div class="thought-card reveal">
+        <p>Do I already have purple thread and buttons?</p>
+      </div>
+      <div class="thought-card reveal">
+        <p>What size 10 pants patterns do I have that would suit that gorgeous wool blend?</p>
+      </div>
+    </div>
+    <p class="hero-map" style="max-width:none; margin:28px auto 0; text-align:center;">Let Sewing Room PA carry the load and be your index.</p>
+  </div>
+</section>
+
+<div class="seam"><svg preserveAspectRatio="none" viewBox="0 0 1200 28"><line x1="0" y1="14" x2="1200" y2="14" stroke="var(--purple-mid)" stroke-width="1.5" stroke-dasharray="9 8" opacity="0.45"/></svg></div>
+
+<!-- SOLUTION + HOW IT WORKS -->
+<section id="solution">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What it does</span>
+      <h2>Stop digging through boxes. Start scrolling your phone.</h2>
+    </div>
+    <div class="section-head reveal" style="margin-top:48px;">
+      <h2 style="font-size:clamp(24px,3vw,30px);">Scan, Sort, Sew!</h2>
+      <p class="hero-map" style="max-width:none;">Catalogue up to 200 front patterns in a single sitting.</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal">
+        <div class="video-thumb">
+          <video controls playsinline muted preload="none" poster="scan-a-pattern-poster.jpg" aria-label="Video: scanning and uploading pattern fronts with Sewing Room PA">
+            <source src="scan-a-pattern.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-body">
+          <h3>Scan a pattern</h3>
+          <p>Scan the front of any pattern envelope, upload it and watch SRPA fill in the brand, number and garment type automatically. Scanning the back is optional – it adds extra detail, and you can add it any time.</p>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><span class="video-soon">Video coming soon</span></div>
+        <div class="video-body">
+          <h3>Your collection</h3>
+          <p>Every pattern you own, beautifully organised. Search by brand, garment type, project status and more. Less time searching, more time sewing.</p>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><span class="video-soon">Video coming soon</span></div>
+        <div class="video-body">
+          <h3>More to come</h3>
+          <p>We're still deciding what to show you next — stay tuned.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seam"><svg preserveAspectRatio="none" viewBox="0 0 1200 28"><line x1="0" y1="14" x2="1200" y2="14" stroke="var(--purple-mid)" stroke-width="1.5" stroke-dasharray="9 8" opacity="0.45"/></svg></div>
+
+<!-- MODULES -->
+<section id="modules" class="band-lavender">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What's inside</span>
+      <h2>Everything your sewing room needs, in one place.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal">
+        <img class="tile-img" src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_160/v1786716100/PatternCabinetSVG_3_x4455d.webp" alt="Patterns module">
+        <h3>Patterns</h3>
+        <p>Scan the envelope or add your PDF/Digital patterns, SRPA does the work for you. Your whole collection is finally searchable. Add a fabric image to your pattern when inspiration hits.</p>
+      </div>
+      <div class="feature-card reveal">
+        <img class="tile-img" src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_160/v1786715171/FabricShelvesSVG_elyoa8.webp" alt="Fabrics module">
+        <h3>Fabrics</h3>
+        <p>Snap a photo, add in bulk to catalogue your fabrics. Note only basics or go deep with type, length and usage. No more guessing what you need.</p>
+      </div>
+      <div class="feature-card reveal">
+        <img class="tile-img" src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_160/v1786715175/HaberdasherySVG_jmhujj.webp" alt="Notions module">
+        <h3>Notions</h3>
+        <p>Trims, threads, needles, zips &amp; buttons. Know what you've already got before you buy your 6th roll of black overlocking thread.</p>
+      </div>
+      <div class="feature-card reveal">
+        <img class="tile-img" src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_160/v1783580366/Measurement_final_sniau3.webp" alt="People module">
+        <h3>People</h3>
+        <p>Keep everyone's measurements on hand, photos included, growth tracked for the little ones. Then let SRPA tell you which patterns will actually fit before you cut.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="status-icon-row" style="display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;">
+          <span title="Wishlist" style="width:30px; height:30px; border-radius:50%; background:var(--lavender-2); display:flex; align-items:center; justify-content:center; font-size:15px;">💜</span>
+          <span title="Fabric Sourced" style="width:30px; height:30px; border-radius:50%; background:var(--lavender-2); display:flex; align-items:center; justify-content:center; font-size:15px;">🧵</span>
+          <span title="Cut Out" style="width:30px; height:30px; border-radius:50%; background:var(--lavender-2); display:flex; align-items:center; justify-content:center; font-size:15px;">✅</span>
+          <span title="In Progress" style="width:30px; height:30px; border-radius:50%; background:var(--lavender-2); display:flex; align-items:center; justify-content:center; font-size:15px;">🪡</span>
+          <span title="Finished" style="width:30px; height:30px; border-radius:50%; background:var(--lavender-2); display:flex; align-items:center; justify-content:center; font-size:15px;">🎉</span>
+          <span title="Gifted" style="width:30px; height:30px; border-radius:50%; background:var(--lavender-2); display:flex; align-items:center; justify-content:center; font-size:15px;">🎁</span>
+          <span title="Sold" style="width:30px; height:30px; border-radius:50%; background:var(--lavender-2); display:flex; align-items:center; justify-content:center; font-size:15px;">💰</span>
+        </div>
+        <h3>Projects</h3>
+        <p>See what's planned, cut, sewing, or finished, all in one place, at a glance.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="badge-soon">Coming soon</span>
+        <img class="tile-icon-wide" src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_256/v1792570909/Sew_What_ek2iti.webp" alt="Pattern envelope beside a stack of matching fabrics">
+        <h3>Sew What?</h3>
+        <p>Found a pattern you love, Sew What? searches your fabric for best matches and vice versa.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="badge-soon">Coming soon</span>
+        <img class="tile-icon" src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_192/v1792570910/stall_icon_fttigv.webp" alt="Market stall icon">
+        <h3>Destash Shop</h3>
+        <p>Ready to let go of patterns or fabric? Select what you're selling and share one link. That's it! Sew easy!</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="badge-soon">Coming soon</span>
+        <img class="tile-icon-wide" src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_256/v1792570908/Embroidery_arakig.webp" alt="Embroidery machine stitching a floral design">
+        <h3>Embroidery</h3>
+        <p>Every embroidery design you've bought, in one place. Search by designer, name, hoop size or theme.</p>
+      </div>
+      <div class="feature-card text-card reveal">
+        <h3>Sewing Room PA finally connects everything in your sewing room.</h3>
+        <p class="connect-close">Less searching. Less guessing. More sewing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seam"><svg preserveAspectRatio="none" viewBox="0 0 1200 28"><line x1="0" y1="14" x2="1200" y2="14" stroke="var(--purple-mid)" stroke-width="1.5" stroke-dasharray="9 8" opacity="0.45"/></svg></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple, fair pricing.</h2>
+      <p style="color:var(--ink-soft); font-size:13.5px; font-style:italic; margin-top:10px;">Prices in Australian dollars. Circle is A$24 a year.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-tag">Free</div>
+        <h3>Try it out</h3>
+        <div class="price-amount">A$0</div>
+        <p style="color:var(--ink-soft); font-size:14.5px;">Try 20 scans before you commit. That's enough to feel the magic.</p>
+        <ul class="price-list">
+          <li>All modules included: Patterns (paper &amp; PDF), Fabrics, Notions, People</li>
+          <li>No credit card needed</li>
+        </ul>
+      </div>
+      <div class="price-card highlight reveal">
+        <div class="price-tag">Join</div>
+        <h3>SRPA Circle</h3>
+        <div class="price-amount">A$24 <span>per year</span></div>
+        <ul class="price-list">
+          <li>100 bonus scans when you join (a one-time welcome gift)</li>
+          <li>Top up anytime with credit bundles if/when you need more</li>
+          <li>All modules included: Patterns (paper &amp; PDF), Fabrics, Notions, People (10 profiles)</li>
+          <li>Advance notice when Shop and Sew What launch</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-bottom:18px;">
+      <h2 style="font-size:16px; color:var(--ink-soft); font-family:'Work Sans', sans-serif; font-weight:600;">Top up when you need to</h2>
+      <p style="color:var(--ink-soft); font-size:12.5px; margin-top:4px;">Available to Circle members. Credits never expire.</p>
+    </div>
+    <table class="bundle-table reveal">
+      <thead><tr><th>Credits</th><th>Price</th><th>Because...</th></tr></thead>
+      <tbody>
+        <tr><td>50</td><td>A$7</td><td>A few strays you forgot about</td></tr>
+        <tr><td>100</td><td>A$12</td><td>The "just one more drawer" top-up</td></tr>
+        <tr><td>200</td><td>A$19</td><td>The stash is now officially a collection</td></tr>
+        <tr><td>300</td><td>A$26</td><td>Serious hoarder energy</td></tr>
+        <tr><td>400</td><td>A$33</td><td>You've stopped counting. So have we</td></tr>
+        <tr><td>500</td><td>A$39</td><td>The whole sewing room, cover to cover</td></tr>
+      </tbody>
+    </table>
+
+    <div class="honesty-note reveal">
+      Every scan SRPA reads uses a small amount of processing, along with photo storage. These are real costs I pay to keep the app running and improving. — Jane 💜
+    </div>
+  </div>
+</section>
+
+<div class="seam"><svg preserveAspectRatio="none" viewBox="0 0 1200 28"><line x1="0" y1="14" x2="1200" y2="14" stroke="var(--purple-mid)" stroke-width="1.5" stroke-dasharray="9 8" opacity="0.45"/></svg></div>
+
+<!-- ABOUT -->
+<section id="about" class="band-lavender">
+  <div class="wrap">
+    <div class="about-intro reveal">
+      <span class="eyebrow">Not a tech company…. we know you better 😉</span>
+      <h2 style="margin:14px 0 20px; font-size:clamp(26px,3vw,32px);">Built by a sewist in a sewing room.</h2>
+    </div>
+  </div>
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <img class="about-photo" src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_360/v1783556948/ME_Overalls_W_xqbbtc.webp" alt="Jane in her sewing room, wearing overalls">
+    </div>
+    <div class="about-copy reveal">
+      <p>I've been sewing for longer than I can remember. Over the years I've collected patterns — some I've never made, some I have 3 copies of, and a great many I forgot I owned.</p>
+      <p>The app I needed didn't exist so I made it. Now I always know what I have and what I need.</p>
+      <div class="pull-quote">"I hope it gives every sewist — from the passionate beginner to the seasoned collector — less time searching and more time sewing."</div>
+      <div class="about-sig"><strong>— Jane 💜</strong><br>Sewing for 40+ years · Self-taught developer · Based in Australia</div>
+      <p style="font-size:13px; font-style:italic; color:var(--ink-soft); margin-top:10px;">(The overalls in that photo? Made from a thrifted doona cover.)</p>
+
+      <details class="story-toggle">
+        <summary>Read our full story <span class="plus"></span></summary>
+        <div class="story-full">
+          <figure class="story-photo">
+            <img src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_440/v1783556983/Eliza_wedding_Dress_bww7nt.webp" alt="Jane's daughter wearing a handmade wedding dress">
+            <figcaption>My most passionate and intricate project — made with love, for my daughter.</figcaption>
+          </figure>
+          <p>My daughter is one of my greatest creations. Not just the wedding dress — though that was my most passionate and intricate project. It's the kind, thoughtful woman she became. The near-perfect grades. The integrity she brings to everything. And watching her be a mum? At that she is exceptional, dedicated and genuinely fun.</p>
+          <p>She never caught the sewing bug though. My dream of sitting side by side designing and sewing treasures in my happy place never eventuated. Instead, her visits to my sewing room arrived armed with op shop finds that "just needed the shoulders taken in" — or the waist lifted, or a complete remodel. I told you she was smart — why learn the trade when it magically appears on your bed the next day, washed, altered and pressed?</p>
+          <p>So you can imagine my joy when I found out my first grandchild was a girl. My prayer while she was still in her mother's womb wasn't that she'd become a sewist — just that my sewing room would always feel like a happy place to visit. And that if that spark ever caught, I'd be ready.</p>
+          <p>DJ had just turned two when I decided she was old enough to come into Nana's special space. We sat on the floor for nearly two hours while she sorted an enormous box of buttons into neatly coloured compartments — focused, careful, genuinely helpful. My heart sang.</p>
+          <p>I started showing her fabrics I had in mind for her. "What do you think of this one? Do you think it would make a nice dress?" A week later I'd present her with something new. The quiet satisfaction I feel when I hear her say "my Nana made this for me" still makes me smile.</p>
+          <p>She's three now. While "I'm training her in the way she should go," I'm also making matching dresses for her dolls, party hats, and finding her treasures from my sewing room — showing her that with the right tools and a little creativity, anything is possible.</p>
+          <p>Which brings me to Sewing Room PA. I've been collecting fabric, patterns and haberdashery for 45 years. Deep down, efficiency and value for money are core values of mine — I want to make the most of what I have. And I want to leave this world with my sewing room in order, so that one day, if she ever wants it, DJ inherits not just a massive mess but a collection of unlimited potential — and the clarity and confidence to use it.</p>
+          <p>I have a gorgeous grandson now too — whether they ever thread a needle or not, I hope they always know this room and this Nana will always have plenty of room for them. 💜</p>
+          <figure class="story-mascot">
+            <img src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_320/v1784005029/copy_of_3rd_birthdday_dress_v_igb16v.png" alt="DJ on her 3rd birthday">
+          </figure>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="seam"><svg preserveAspectRatio="none" viewBox="0 0 1200 28"><line x1="0" y1="14" x2="1200" y2="14" stroke="var(--purple-mid)" stroke-width="1.5" stroke-dasharray="9 8" opacity="0.45"/></svg></div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions sewists actually ask</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>What if I just want to catalogue what I own, not all the details from back envelope? <span class="plus"></span></summary>
+        <p>That's completely fine. Front scans are perfect for exactly that. Scan the front of every envelope for brand, number, garment type and a photo. If you ever want to unlock the extra detail the back scan brings, you can add it at any time and the backs will find their fronts!</p>
+      </details>
+      <details>
+        <summary>Is my collection safe? <span class="plus"></span></summary>
+        <p>Your patterns, fabrics and people profiles are stored securely in the cloud, encrypted and private to your account. You can access them from any device, with regular backups so nothing gets lost. Your PDF files never leave your device. For exactly where your information lives and how long it's kept, see <a href="data.html" style="color:var(--purple-mid); text-decoration:underline;">Your Data and Your Patterns</a>.</p>
+      </details>
+      <details>
+        <summary>Does it work on Android, iPhone, desktops, PC and Macs? <span class="plus"></span></summary>
+        <p>Yes, Sewing Room PA works in any browser. No app store download needed.</p>
+      </details>
+      <details>
+        <summary>What's coming next? <span class="plus"></span></summary>
+        <p>Once your patterns and fabrics are sorted, you'll be able to select any you'd like to sell and share them with a link instantly. Sew What? (automatic fabric to pattern matching) and an Embroidery module for your machine embroidery designs are also on their way.</p>
+      </details>
+    </div>
+    <h3 style="margin:2.5rem 0 1rem; font-family:'Fraunces',serif; font-size:22px; text-align:center; color:var(--purple-deep);">Images, files and devices</h3>
+    <div class="faq-list reveal">
+      <details>
+        <summary>What image files can I use? <span class="plus"></span></summary>
+        <p>JPG and PNG images work best (quickest). iPhone photos (HEIC) work everywhere in the app as well, they just take a little longer to convert. PDF files are for digital PDF patterns you've bought, and go in through <strong>Add PDFs</strong>.</p>
+      </details>
+      <details>
+        <summary>Why do some images take a few seconds longer? <span class="plus"></span></summary>
+        <p>iPhones save photos in a format called HEIC, which only Safari can open. If you upload iPhone photos from a computer (for example, copied across or saved in Google Drive), Sewing Room PA turns each one into a JPG on your device first, which takes a few seconds per image. JPG and PNG images, and photos picked straight from an iPhone, go through at full speed.</p>
+      </details>
+      <details>
+        <summary>What's the best way to capture my pattern envelopes? <span class="plus"></span></summary>
+        <p>Scan them rather than taking a plain photo. You get sharper, easier-to-read and quicker results. On iPhone, open a note, tap 📎 and choose <strong>Scan Document</strong> (first turn on <em>Settings → Apps → Notes → Media → Save to Photos</em> so scans land in your Photos). On Android, open the Google Drive app, tap the camera button to scan, then choose <strong>.jpg</strong> (not .pdf) before you tap Save. Drive's Scan offers this; the Files app saves PDFs only. Good light, the envelope flat and no plastic sleeve all help.</p>
+      </details>
+      <details>
+        <summary>Why couldn't Sewing Room PA read my image? <span class="plus"></span></summary>
+        <p>Usually it's glare from a plastic sleeve, a blurry or dark image, or the envelope being too small in the picture. Try again with the envelope flat, filling most of the frame, in good light. If the image was read but wasn't a pattern envelope, the credit is still used, because the reading happened. If something goes wrong on our side, the credit is given back automatically.</p>
+      </details>
+      <details>
+        <summary>How do PDF patterns work? <span class="plus"></span></summary>
+        <p>Choose your PDF pattern with <strong>Add PDFs</strong>. Your PDF never leaves your device. Sewing Room PA reads only the cover and up to three information pages, and keeps two pictures: the cover and the fabric requirements page. It uses one credit for the cover and details, and one for the Fabric Needed read.</p>
+      </details>
+      <details>
+        <summary>How many credits does a scan use? <span class="plus"></span></summary>
+        <p>One credit for each front read and one for each back read. A PDF pattern uses one for the cover and details and one for Fabric Needed. Adding fabrics, finished makes and people photos doesn't use credits.</p>
+      </details>
+      <details>
+        <summary>Is there a limit on how many images I can add? <span class="plus"></span></summary>
+        <p>Free accounts include 20 scan-read images, 5 fabric images and 1 person profile. For SRPA Circle members, image storage is fair use: there's no set number, as long as it's your own or your clients' sewing collection. A generous daily upload limit applies to every account to keep things running smoothly.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="band-lavender">
+  <div class="wrap" style="text-align:center;">
+    <p class="hero-map" style="max-width:none; margin:0 auto 26px;">We all need a little help getting life sorted.</p>
+    <a href="https://app.sewingroompa.com" class="btn btn-primary" target="_blank" rel="noopener">Try free</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Sewing Room PA</div>
+        <p class="footer-tag">Made with love and 40+ years of experience in the sewing room. Built by a home sewist who finally got tired of not knowing what she owned, and decided to do something about it.</p>
+      </div>
+      <!-- Social icons hidden for now. Restore:
+      <div class="footer-links">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Pinterest">PIN</a>
+      </div>
+      -->
+    </div>
+    <div class="footer-bottom">
+      <span>sewingroompa.com · <a href="mailto:hello@sewingroompa.com" style="color:#C9B7DE;">hello@sewingroompa.com</a></span>
+      <div class="footer-legal">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="data.html">Your Data</a>
+        <a href="beta-agreement.html">Beta Tester Agreement</a>
+      </div>
+      <span>© 2026 Sewing Room PA</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+<script>
+  (function(){
+    function freeUpHeight(){
+      var anchor = document.querySelector('footer');
+      if(!anchor) return;
+      var el = anchor.parentElement;
+      while(el && el !== document.documentElement){
+        el.style.setProperty('height','auto','important');
+        el.style.setProperty('max-height','none','important');
+        var cs = window.getComputedStyle(el);
+        if(cs.overflow === 'hidden' || cs.overflowY === 'hidden' || cs.overflowY === 'scroll'){
+          el.style.setProperty('overflow','visible','important');
+        }
+        el = el.parentElement;
+      }
+    }
+    freeUpHeight();
+    window.addEventListener('load', freeUpHeight);
+    setTimeout(freeUpHeight, 1000);
+    setTimeout(freeUpHeight, 3000);
+  })();
+</script>
+
+</body>
+</html>
