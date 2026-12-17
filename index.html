@@ -246,6 +246,10 @@
     display:flex; align-items:center; justify-content:center;
     position:relative;
   }
+  .video-thumb video{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; display:block; background:var(--lavender);
+  }
   .play-btn{
     width:56px; height:56px; border-radius:50%;
     background:rgba(251,247,240,0.92);
@@ -535,10 +539,14 @@
     </div>
     <div class="video-grid">
       <div class="video-card reveal">
-        <div class="video-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><span class="video-soon">Video coming soon</span></div>
+        <div class="video-thumb">
+          <video controls playsinline muted preload="none" poster="scan-a-pattern-poster.jpg" aria-label="Video: scanning and uploading pattern fronts with Sewing Room PA">
+            <source src="scan-a-pattern.mp4" type="video/mp4">
+          </video>
+        </div>
         <div class="video-body">
           <h3>Scan a pattern</h3>
-          <p>Scan the front of any pattern envelope (in Notes or Google Drive), upload it and watch SRPA fill in the brand, number and garment type automatically. Add the back scan whenever you're ready for full detail.</p>
+          <p>Scan the front of any pattern envelope, upload it and watch SRPA fill in the brand, number and garment type automatically. Scanning the back is optional – it adds extra detail, and you can add it any time.</p>
         </div>
       </div>
       <div class="video-card reveal">
