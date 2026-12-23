@@ -252,6 +252,7 @@
     position:absolute; inset:0; width:100%; height:100%;
     object-fit:cover; display:block; background:var(--lavender);
   }
+  .video-thumb.tall{aspect-ratio:3/4;}
   .play-btn{
     width:56px; height:56px; border-radius:50%;
     background:rgba(251,247,240,0.92);
@@ -542,9 +543,25 @@
     <div class="video-grid">
       <div class="video-card reveal">
         <div class="video-thumb">
-          <video controls playsinline preload="none" poster="scan-a-pattern-poster.jpg" aria-label="Video: scanning and uploading pattern fronts with Sewing Room PA">
+          <video id="scan-video" controls playsinline preload="none" poster="scan-a-pattern-poster.jpg" aria-label="Video: scanning and uploading pattern fronts with Sewing Room PA">
             <source src="scan-a-pattern.mp4?v=2" type="video/mp4">
           </video>
+          <script>
+            /* Phones held upright get the tall video; everything else gets the wide one. */
+            (function(){
+              var v = document.getElementById('scan-video');
+              var narrow = window.matchMedia('(max-width:560px)');
+              function pick(){
+                if (!v.paused || v.currentTime > 0) return; /* never swap once someone has started watching */
+                var tall = narrow.matches;
+                v.parentNode.classList.toggle('tall', tall);
+                v.poster = tall ? 'scan-a-pattern-phone-poster.jpg' : 'scan-a-pattern-poster.jpg';
+                v.src = tall ? 'scan-a-pattern-phone.mp4' : 'scan-a-pattern.mp4?v=2';
+              }
+              pick();
+              if (narrow.addEventListener) narrow.addEventListener('change', pick);
+            })();
+          </script>
         </div>
         <div class="video-body">
           <h3>Scan a pattern</h3>
