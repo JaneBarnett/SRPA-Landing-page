@@ -569,7 +569,27 @@
         </div>
       </div>
       <div class="video-card reveal">
-        <div class="video-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><span class="video-soon">Video coming soon</span></div>
+        <div class="video-thumb">
+          <video id="collection-video" controls playsinline preload="none" poster="your-collection-poster.jpg" aria-label="Video: finding a dress pattern in your Sewing Room PA collection, from searching to the finished dress">
+            <source src="your-collection.mp4" type="video/mp4">
+          </video>
+          <script>
+            /* Same as the scan video: tall version on phones held upright, wide one everywhere else. */
+            (function(){
+              var v = document.getElementById('collection-video');
+              var narrow = window.matchMedia('(max-width:560px)');
+              function pick(){
+                if (!v.paused || v.currentTime > 0) return; /* never swap once someone has started watching */
+                var tall = narrow.matches;
+                v.parentNode.classList.toggle('tall', tall);
+                v.poster = tall ? 'your-collection-phone-poster.jpg' : 'your-collection-poster.jpg';
+                v.src = tall ? 'your-collection-phone.mp4' : 'your-collection.mp4';
+              }
+              pick();
+              if (narrow.addEventListener) narrow.addEventListener('change', pick);
+            })();
+          </script>
+        </div>
         <div class="video-body">
           <h3>Your collection</h3>
           <p>Every pattern you own, beautifully organised. Search by brand, garment type, project status and more. Less time searching, more time sewing.</p>
