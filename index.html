@@ -243,7 +243,7 @@
     overflow:hidden;
   }
   .video-thumb{
-    aspect-ratio:16/10;
+    aspect-ratio:3/4;
     background:linear-gradient(135deg, var(--purple-mid), var(--purple-deep));
     display:flex; align-items:center; justify-content:center;
     position:relative;
@@ -252,7 +252,6 @@
     position:absolute; inset:0; width:100%; height:100%;
     object-fit:cover; display:block; background:var(--lavender);
   }
-  .video-thumb.tall{aspect-ratio:3/4;}
   .play-btn{
     width:56px; height:56px; border-radius:50%;
     background:rgba(251,247,240,0.92);
@@ -428,7 +427,8 @@
     .hero-grid{grid-template-columns:1fr; text-align:center;}
     .hero p.lead{margin-left:auto; margin-right:auto;}
     .hero-art{order:-1; max-width:280px; margin:0 auto;}
-    .video-grid{grid-template-columns:1fr;}
+    .video-grid{grid-template-columns:minmax(0,440px); justify-content:center;}
+    .video-thumb:has(.video-soon){aspect-ratio:16/10;}
     .about-grid{grid-template-columns:1fr; text-align:center;}
     .about-photo{max-width:160px; margin:0 auto;}
     .pull-quote{text-align:left;}
@@ -543,25 +543,9 @@
     <div class="video-grid">
       <div class="video-card reveal">
         <div class="video-thumb">
-          <video id="scan-video" controls playsinline preload="none" poster="scan-a-pattern-poster.jpg" aria-label="Video: scanning and uploading pattern fronts with Sewing Room PA">
-            <source src="scan-a-pattern.mp4?v=2" type="video/mp4">
+          <video id="scan-video" controls playsinline preload="none" poster="scan-a-pattern-phone-poster.jpg" aria-label="Video: scanning and uploading pattern fronts with Sewing Room PA">
+            <source src="scan-a-pattern-phone.mp4" type="video/mp4">
           </video>
-          <script>
-            /* Phones held upright get the tall video; everything else gets the wide one. */
-            (function(){
-              var v = document.getElementById('scan-video');
-              var narrow = window.matchMedia('(max-width:560px)');
-              function pick(){
-                if (!v.paused || v.currentTime > 0) return; /* never swap once someone has started watching */
-                var tall = narrow.matches;
-                v.parentNode.classList.toggle('tall', tall);
-                v.poster = tall ? 'scan-a-pattern-phone-poster.jpg' : 'scan-a-pattern-poster.jpg';
-                v.src = tall ? 'scan-a-pattern-phone.mp4' : 'scan-a-pattern.mp4?v=2';
-              }
-              pick();
-              if (narrow.addEventListener) narrow.addEventListener('change', pick);
-            })();
-          </script>
         </div>
         <div class="video-body">
           <h3>Scan a pattern</h3>
@@ -570,25 +554,9 @@
       </div>
       <div class="video-card reveal">
         <div class="video-thumb">
-          <video id="collection-video" controls playsinline preload="none" poster="your-collection-poster.jpg" aria-label="Video: finding a dress pattern in your Sewing Room PA collection, from searching to the finished dress">
-            <source src="your-collection.mp4" type="video/mp4">
+          <video id="collection-video" controls playsinline preload="none" poster="your-collection-phone-poster.jpg" aria-label="Video: finding a dress pattern in your Sewing Room PA collection, from searching to the finished dress">
+            <source src="your-collection-phone.mp4" type="video/mp4">
           </video>
-          <script>
-            /* Same as the scan video: tall version on phones held upright, wide one everywhere else. */
-            (function(){
-              var v = document.getElementById('collection-video');
-              var narrow = window.matchMedia('(max-width:560px)');
-              function pick(){
-                if (!v.paused || v.currentTime > 0) return; /* never swap once someone has started watching */
-                var tall = narrow.matches;
-                v.parentNode.classList.toggle('tall', tall);
-                v.poster = tall ? 'your-collection-phone-poster.jpg' : 'your-collection-poster.jpg';
-                v.src = tall ? 'your-collection-phone.mp4' : 'your-collection.mp4';
-              }
-              pick();
-              if (narrow.addEventListener) narrow.addEventListener('change', pick);
-            })();
-          </script>
         </div>
         <div class="video-body">
           <h3>Your collection</h3>
