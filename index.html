@@ -142,15 +142,7 @@
     border-radius:28px; overflow:hidden;
     box-shadow:0 24px 48px rgba(58,30,90,0.18);
   }
-  .hero-scroll-track{
-    display:flex; flex-direction:column;
-    animation: heroScrollUp 34s linear infinite;
-  }
-  .hero-scroll-track img{width:100%; height:auto; display:block;}
-  @keyframes heroScrollUp{
-    from{transform:translateY(0);}
-    to{transform:translateY(-50%);}
-  }
+  .hero-video video{width:100%; height:100%; object-fit:cover; display:block; cursor:pointer;}
   .hero-h2{
     font-family:'Fraunces', serif; font-style:italic; font-weight:500;
     font-size:19px; line-height:1.5; color:var(--ink-soft);
@@ -445,7 +437,12 @@
   @media (max-width:920px){
     .hero-grid{grid-template-columns:1fr; text-align:center;}
     .hero p.lead{margin-left:auto; margin-right:auto;}
-    .hero-art{order:-1; max-width:280px; margin:0 auto;}
+    .hero{padding-top:28px;}
+    .hero-grid{gap:28px;}
+    .hero .eyebrow{font-size:10.5px; letter-spacing:.09em; white-space:nowrap;}
+    .hero-h2{margin-left:auto; margin-right:auto;}
+    .hero-cta-row{align-items:center;}
+    .hero-art{width:100%; max-width:340px; margin:0 auto;}
     .video-grid{grid-template-columns:minmax(0,440px); justify-content:center;}
     .video-thumb:has(.video-soon){aspect-ratio:16/10;}
     .about-grid{grid-template-columns:1fr; text-align:center;}
@@ -491,8 +488,9 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>Meet the Personal Assistant your sewing room deserves.</h1>
-      <p class="hero-h2">Your patterns, fabrics, notions and measurements, beautifully organised and always close at hand.</p>
+      <span class="eyebrow">Your sewing room's Personal Assistant</span>
+      <h1>Stop digging through boxes. Start scrolling your phone.</h1>
+      <p class="hero-h2">Scan your pattern envelopes and Sewing Room PA fills in the details. Your patterns, fabrics, notions and measurements, all in one place.</p>
       <div class="hero-cta-row">
         <a href="https://app.sewingroompa.com" class="btn btn-primary" target="_blank" rel="noopener">Try free</a>
         <!-- Beta Signup hidden — applications closed for this round. Restore by removing this comment wrapper. Note: also re-enable "Accepting responses" on the Google Form before restoring, or reopen won't actually accept submissions.
@@ -506,10 +504,9 @@
     </div>
     <div class="hero-art">
       <div class="hero-video">
-        <div class="hero-scroll-track">
-          <img src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_900/v1786327786/pattern-grid-demo_hgjhrf.jpg" alt="Sewing Room PA pattern grid">
-          <img src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_900/v1786327786/pattern-grid-demo_hgjhrf.jpg" alt="">
-        </div>
+        <video id="hero-loop" autoplay muted loop playsinline poster="homepage-loop-poster.jpg" aria-label="Silent video: a table piled with sewing patterns, scanning the fronts, Sewing Room PA filling in the details, then the whole collection on screen">
+          <source src="homepage-loop.mp4" type="video/mp4">
+        </video>
       </div>
     </div>
   </div>
@@ -554,10 +551,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">What it does</span>
-      <h2>Stop digging through boxes. Start scrolling your phone.</h2>
-    </div>
-    <div class="section-head reveal" style="margin-top:48px;">
-      <h2 style="font-size:clamp(24px,3vw,30px);">Scan, Sort, Sew!</h2>
+      <h2>Scan, Sort, Sew!</h2>
       <p class="hero-map" style="max-width:none;">Catalogue up to 200 front patterns in a single sitting.</p>
     </div>
     <div class="video-grid">
@@ -584,10 +578,14 @@
         </div>
       </div>
       <div class="video-card reveal">
-        <div class="video-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><span class="video-soon">Video coming soon</span></div>
+        <div class="video-thumb">
+          <video id="grid-video" controls playsinline preload="none" poster="tour-the-grid-phone-poster.jpg" aria-label="Video: a tour of the pattern grid in Sewing Room PA, filtering by garment type, size, fit, fabric and tags">
+            <source src="tour-the-grid-phone.mp4" type="video/mp4">
+          </video>
+        </div>
         <div class="video-body">
-          <h3>More to come</h3>
-          <p>We're still deciding what to show you next — stay tuned.</p>
+          <h3>Tour the grid</h3>
+          <p>Filter by garment type, size or who it fits. Search by fabric, add your own tags, and follow a project from wishlist to finished.</p>
         </div>
       </div>
     </div>
@@ -902,5 +900,13 @@
   })();
 </script>
 
+<script>
+/* Homepage loop: tap to pause or play; stays still if the visitor has asked for less motion */
+(function(){
+  var v=document.getElementById('hero-loop'); if(!v) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+  v.addEventListener('click',function(){ if(v.paused){v.play();}else{v.pause();} });
+})();
+</script>
 </body>
 </html>
