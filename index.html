@@ -224,6 +224,25 @@
   .overwhelm-illustration img{
     width:100%; max-width:300px; height:auto; display:block;
   }
+  /* Photo in a thought bubble, floating up from her head */
+  .photo-thought{position:absolute; left:calc(50% + 112px); bottom:64px; width:270px;}
+  .photo-thought .bubble{
+    border:7px solid #fff; border-radius:42% 40% 44% 41% / 40% 43% 40% 44%;
+    overflow:hidden; aspect-ratio:1/1; box-shadow:0 14px 34px rgba(58,30,90,0.20);
+  }
+  .photo-thought img{max-width:none; width:100%; height:100%; object-fit:cover;}
+  .photo-thought i{position:absolute; border-radius:50%; background:#fff; box-shadow:0 4px 10px rgba(58,30,90,0.16);}
+  .photo-thought i:nth-of-type(1){width:26px; height:26px; left:4px; bottom:14px;}
+  .photo-thought i:nth-of-type(2){width:16px; height:16px; left:-22px; bottom:2px;}
+  .photo-thought i:nth-of-type(3){width:10px; height:10px; left:-40px; bottom:-6px;}
+  @media (min-width:761px){ #problem .overwhelm-illustration{padding-top:96px;} }
+  @media (max-width:760px){
+    .overwhelm-illustration{flex-direction:column-reverse; align-items:center;}
+    .photo-thought{position:relative; left:36px; bottom:auto; width:210px; margin-bottom:22px;}
+    .photo-thought i:nth-of-type(1){left:26px; bottom:-8px;}
+    .photo-thought i:nth-of-type(2){left:14px; bottom:-28px;}
+    .photo-thought i:nth-of-type(3){left:8px; bottom:-42px;}
+  }
   .thought-card{
     background:var(--cream);
     border-radius:18px;
@@ -508,6 +527,7 @@
     </div>
     <div class="overwhelm-illustration reveal">
       <img src="https://res.cloudinary.com/sewing-room-pa/image/upload/f_auto,q_auto,w_600/v1786333463/overwhelm-character_u53axh.webp" alt="An illustrated, slightly overwhelmed sewist peering over a stack of thoughts">
+      <div class="photo-thought"><div class="bubble"><img src="duplicate-patterns.jpg" width="760" height="760" loading="lazy" alt="Sewing patterns bought more than once: two copies of McCall's M6961 and three of Vogue V1172"></div><i></i><i></i><i></i></div>
     </div>
     <div class="thought-grid">
       <div class="thought-card reveal">
