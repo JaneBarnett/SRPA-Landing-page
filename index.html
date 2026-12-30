@@ -248,6 +248,7 @@
 
   /* How it works */
   .video-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (min-width:921px){ .video-grid.two-up{grid-template-columns:repeat(2,minmax(0,360px)); justify-content:center;} }
   .video-card{
     background:var(--lavender);
     border-radius:var(--radius);
@@ -554,7 +555,7 @@
       <h2>Scan, Sort, Sew!</h2>
       <p class="hero-map" style="max-width:none;">Catalogue up to 200 front patterns in a single sitting.</p>
     </div>
-    <div class="video-grid">
+    <div class="video-grid two-up">
       <div class="video-card reveal">
         <div class="video-thumb">
           <video id="scan-video" controls playsinline preload="none" poster="scan-a-pattern-phone-poster.jpg" aria-label="Video: scanning and uploading pattern fronts with Sewing Room PA">
@@ -577,17 +578,15 @@
           <p>Every pattern you own, beautifully organised. Search by brand, garment type, project status and more. Less time searching, more time sewing.</p>
         </div>
       </div>
+      <!-- Third video card hidden until the Fabric video is ready. To restore: remove this comment wrapper, add the Fabric video, and take "two-up" off the video-grid above.
       <div class="video-card reveal">
-        <div class="video-thumb">
-          <video id="grid-video" controls playsinline preload="none" poster="tour-the-grid-phone-poster.jpg" aria-label="Video: a tour of the pattern grid in Sewing Room PA, filtering by garment type, size, fit, fabric and tags">
-            <source src="tour-the-grid-phone.mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="video-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><span class="video-soon">Video coming soon</span></div>
         <div class="video-body">
-          <h3>Tour the grid</h3>
-          <p>Filter by garment type, size or who it fits. Search by fabric, add your own tags, and follow a project from wishlist to finished.</p>
+          <h3>Your fabrics</h3>
+          <p>Fabric video description goes here.</p>
         </div>
       </div>
+      -->
     </div>
   </div>
 </section>
